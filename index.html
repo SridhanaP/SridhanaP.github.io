@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sridhana Panneer Selvam | Quantitative Finance</title>
+<meta name="description" content="Sridhana Panneer Selvam: M.S. Quantitative Finance at Northeastern University, former Financial Analyst at Wipro, derivatives pricing and risk.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#070F1C; --surface:#0C1829; --surface-2:#10203A; --line:#1B2C47;
+  --text:#E8EEF5; --muted:#8C9DB5; --dim:#5B6E8A;
+  --amber:#FFB000; --teal:#2BC4A0; --coral:#F0566A;
+  --serif:'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,canvas,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+section{padding:120px 0 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1.05;letter-spacing:-.01em;margin-bottom:18px}
+.section-intro{color:var(--muted);max-width:60ch;margin-bottom:56px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(7,15,28,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{font-family:var(--serif);font-size:24px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--amber)}
+.nav ul{display:flex;gap:28px;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav a.link:hover,.nav a.link.active{color:var(--text)}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 35%,#000 70%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 35%,#000 70%)}
+.hero .wrap{position:relative;width:100%}
+.hero-kicker{font-family:var(--mono);font-size:14px;color:var(--amber);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.hero-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(43,196,160,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(43,196,160,.55)}80%,100%{box-shadow:0 0 0 12px rgba(43,196,160,0)}}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,132px);line-height:.95;letter-spacing:-.02em;max-width:10ch}
+.hero h1 em{font-style:italic;color:var(--muted)}
+.hero-lede{font-size:clamp(18px,2vw,21px);color:#C5D1E0;max-width:46ch;margin:30px 0 40px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;text-decoration:none;padding:12px 20px;border-radius:8px;border:1px solid var(--line);background:rgba(12,24,41,.7);transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.btn.primary{background:var(--amber);color:#1A1200;border-color:var(--amber)}
+.btn.primary:hover{background:#FFC233}
+.btn svg{width:17px;height:17px;flex:none}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:start}
+.about-text p{color:#C5D1E0;margin-bottom:20px;max-width:62ch}
+.about-text p:first-of-type{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.35;color:var(--text)}
+.edu{border-top:1px solid var(--line)}
+.edu-item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.edu-item h3{font-size:17px;font-weight:600}
+.edu-item .when{font-family:var(--mono);font-size:13px;color:var(--dim);white-space:nowrap;padding-top:3px}
+.edu-item p{grid-column:1/-1;color:var(--muted);font-size:15px}
+
+/* experience */
+.job{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job-side .when{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.job-side .org{font-family:var(--serif);font-size:30px;line-height:1.1;margin:6px 0 4px}
+.job-side .role{color:var(--amber);font-size:15px}
+.job ul{list-style:none;display:grid;gap:14px}
+.job li{position:relative;padding-left:22px;color:#C5D1E0}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--amber)}
+.clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+
+/* achievements */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.stat{padding:44px 40px 48px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.stat.revealed::after{transform:scaleX(1)}
+.figure{font-family:var(--mono);font-weight:500;font-size:clamp(64px,8vw,104px);line-height:1;letter-spacing:-.04em;display:flex;align-items:flex-end;height:1em;margin-bottom:28px}
+.figure .unit{font-size:.32em;letter-spacing:0;color:var(--muted);margin:0 0 .3em .25em;font-weight:400}
+.reel{display:inline-block;height:1em;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.reel .strip{display:flex;flex-direction:column;will-change:transform}
+.reel .strip span{height:1em;line-height:1em;text-align:center}
+.figure .sym{display:inline-block;line-height:1em;height:1em}
+.stat h3{font-size:22px;font-weight:600;margin-bottom:10px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.stat p{color:var(--muted);max-width:44ch;opacity:0;transform:translateY(10px);transition:opacity .6s .15s,transform .6s .15s}
+.stat.revealed h3,.stat.revealed p{opacity:1;transform:none}
+
+/* projects */
+.projects{display:grid;gap:28px}
+.project{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);min-height:560px;display:flex;isolation:isolate}
+.project canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.project::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--surface) 0%,rgba(12,24,41,.94) 38%,rgba(12,24,41,.45) 62%,rgba(12,24,41,0) 85%)}
+.project-body{padding:48px;max-width:600px;display:flex;flex-direction:column}
+.project-top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip.status{color:var(--amber);border-color:rgba(255,176,0,.4)}
+.chip.live{color:var(--teal);border-color:rgba(43,196,160,.4)}
+.project h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,44px);line-height:1.08;margin-bottom:14px}
+.project .lede{color:#C5D1E0;margin-bottom:22px}
+.question{border-left:2px solid var(--amber);padding:4px 0 4px 16px;margin-bottom:22px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4}
+.project ul{list-style:none;display:grid;gap:10px;margin-bottom:30px}
+.project li{position:relative;padding-left:22px;color:#BFCBDB;font-size:15.5px}
+.project li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--teal)}
+.project .actions{margin-top:auto}
+.viz-label{position:absolute;right:20px;top:14px;font-family:var(--mono);font-size:11.5px;color:var(--dim);z-index:1}
+
+/* interests */
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:96px}
+.topic{border:1px solid var(--line);border-radius:12px;padding:28px 24px;background:var(--surface);transition:border-color .25s,transform .25s}
+.topic:hover{border-color:#2E4468;transform:translateY(-3px)}
+.topic svg{width:100%;height:84px;margin-bottom:20px}
+.topic svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.topic.in svg .draw{stroke-dashoffset:0}
+.topic h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.topic p{font-size:14.5px;color:var(--muted);line-height:1.55}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.split h3.sub{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15;margin-bottom:8px}
+.split .note{color:var(--muted);margin-bottom:28px}
+.books{display:grid;gap:14px}
+.book{display:grid;grid-template-columns:10px 1fr;gap:18px;align-items:stretch;padding:18px 20px 18px 0;border-radius:10px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.book::before{content:"";background:var(--spine)}
+.book h4{font-size:16.5px;font-weight:600;line-height:1.35}
+.book p{font-size:14px;color:var(--muted)}
+.lead-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.lead-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.lead-item h4{font-size:16.5px;font-weight:600}
+.lead-item p{font-size:14.5px;color:var(--muted)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.skill-group{border-top:2px solid var(--line);padding-top:18px}
+.skill-group:nth-child(1){border-color:var(--amber)}
+.skill-group:nth-child(2){border-color:var(--teal)}
+.skill-group:nth-child(3){border-color:#6F8BFF}
+.skill-group:nth-child(4){border-color:var(--coral)}
+.skill-group h3{font-size:16px;font-weight:600;margin-bottom:14px}
+.skill-group ul{list-style:none;display:grid;gap:8px}
+.skill-group li{color:#BFCBDB;font-size:15px}
+.certs{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:1px solid var(--line)}
+.cert{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.cert span:last-child{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap;padding-top:3px}
+.cert span:first-child{color:#C5D1E0}
+.cert small{display:block;color:var(--muted);font-size:13px}
+
+/* contact */
+.contact{padding:140px 0 120px;text-align:left}
+.contact h2{font-size:clamp(52px,8vw,104px);max-width:12ch}
+.contact p{color:var(--muted);max-width:52ch;margin-bottom:36px}
+.mail{font-family:var(--mono);font-size:clamp(16px,2vw,20px);color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(255,176,0,.35);display:inline-block;margin-bottom:36px;word-break:break-all}
+.mail:hover{border-color:var(--amber)}
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:13.5px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .about-grid,.split{grid-template-columns:1fr;gap:56px}
+  .job{grid-template-columns:1fr;gap:20px}
+  .topics,.skills{grid-template-columns:repeat(2,1fr)}
+  .certs{grid-template-columns:1fr 1fr}
+  .project{min-height:0;flex-direction:column}
+  .project canvas{position:relative;inset:auto;height:280px;z-index:0}
+  .project::before{display:none}
+  .project-body{max-width:none;padding:32px 28px 36px;border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding-top:88px}
+  .nav ul{gap:18px}
+  .brand{display:none}
+  .stats{grid-template-columns:1fr}
+  .stat{padding:36px 24px 40px}
+  .topics,.skills,.certs{grid-template-columns:1fr}
+  .hero canvas{opacity:.5;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 80%);mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 80%)}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Sridhana<span>.</span></a>
+    <ul>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#experience">Experience</a></li>
+      <li><a class="link" href="#achievements">Achievements</a></li>
+      <li><a class="link" href="#projects">Projects</a></li>
+      <li><a class="link" href="#interests">Interests</a></li>
+      <li><a class="link" href="#skills">Skills</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hero-kicker">Open to quant, risk and pricing roles in 2027</p>
+    <h1>Sridhana Panneer <em>Selvam</em></h1>
+    <p class="hero-lede">I price derivatives, model risk and build the tools to do both. M.S. Quantitative Finance at Northeastern, after three years pricing global deals at Wipro.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/sridhana28/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn</a>
+      <a class="btn" href="https://github.com/SridhanaP" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+        GitHub</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+        Résumé</a>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true">Simulated GBM paths, 5th–95th percentile band</span>
+</header>
+
+<main>
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <h2>About me</h2>
+      <p>I’m a finance professional pursuing a Master of Science in Quantitative Finance at Northeastern University in Boston, and an aspiring CFA charterholder.</p>
+      <p>Before Boston, I spent three years as a Financial Analyst at Wipro, working on end-to-end pricing for global deals worth up to $250M alongside the CFO and finance leadership. I was ranked the top Financial Analyst across cross-functional teams in Q1 2025 and received 13 awards during my time there.</p>
+      <p>What pulls me forward now is the mathematics underneath the markets: derivatives pricing, risk management and investment analysis. I like building things that make those ideas tangible, like a live implied-volatility surface you can rotate in a browser.</p>
+    </div>
+    <div class="reveal">
+      <div class="edu">
+        <div class="edu-item">
+          <h3>Northeastern University</h3><span class="when">2026 – 2027</span>
+          <p>M.S. Quantitative Finance, Boston, MA (expected Dec 2027)</p>
+        </div>
+        <div class="edu-item">
+          <h3>CFA Institute</h3><span class="when">May 2027</span>
+          <p>CFA Level I candidate</p>
+        </div>
+        <div class="edu-item">
+          <h3>Symbiosis International University</h3><span class="when">2024 – 2026</span>
+          <p>Post Graduate Diploma, Finance specialization</p>
+        </div>
+        <div class="edu-item">
+          <h3>University of Madras</h3><span class="when">2020 – 2023</span>
+          <p>Bachelor of Commerce, Ethiraj College for Women, Chennai (CGPA 3.70/4)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2 class="reveal">Experience</h2>
+    <p class="section-intro reveal">Three years inside the pricing engine of a global IT services firm, where every deal is a model and every model has a margin.</p>
+    <div class="job reveal">
+      <div class="job-side">
+        <div class="when">Aug 2023 – Aug 2026</div>
+        <div class="org">Wipro Ltd</div>
+        <div class="role">Financial Analyst, India</div>
+      </div>
+      <div>
+        <ul>
+          <li>Managed $18M–$250M global deals, partnering with the CFO and finance leadership on pricing, profitability, documentation and compliance.</li>
+          <li>Ran pricing and margin analysis in SAP, Excel macros and Tableau, and built reusable pricing models that cut manual effort by 30%.</li>
+          <li>Prepared 100+ RFP deviation and variance sheets, reducing initial review errors by 25% and deal closure time by 29%.</li>
+          <li>Managed order booking and invoicing at 99.9% data accuracy and resolved invoice disputes, cutting billing escalations by 60%.</li>
+          <li>Assessed credit risk and approved order releases under corporate credit policy; led 15+ knowledge-transfer sessions that cut analyst onboarding time by 35%.</li>
+        </ul>
+        <div class="clients">
+          <span class="chip">Nike</span><span class="chip">Levi’s</span><span class="chip">Microsoft</span><span class="chip">VF Corp</span><span class="chip">Adani</span>
+        </div>
+      </div>
+    </div>
+    <div class="job reveal">
+      <div class="job-side">
+        <div class="when">Jul 2022 – Aug 2022</div>
+        <div class="org">Larsen &amp; Toubro</div>
+        <div class="role">Finance Intern, India</div>
+      </div>
+      <ul>
+        <li>Reconciled 10+ client datasets for accuracy and consistency across project financials.</li>
+        <li>Reviewed contract pricing and supported SOX documentation for project managers.</li>
+        <li>Monitored project budgets, tracked expenses and prepared financial reports for cost control and compliance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2 class="reveal">Achievements</h2>
+    <p class="section-intro reveal">The numbers from Wipro I’m proudest of.</p>
+    <div class="stats">
+      <article class="stat">
+        <div class="figure" data-value="$250M"></div>
+        <h3>Largest deal priced and closed</h3>
+        <p>Led end-to-end pricing on a $250M global deal: vendor quotations, rate management and SOX audit documentation, working with senior management and cross-functional teams to close on time.</p>
+      </article>
+      <article class="stat">
+        <div class="figure" data-value="1.5" data-unit="days"></div>
+        <h3>Deal turnaround, down from 2.1</h3>
+        <p>Cut deal closure time by 29% by streamlining communication between sales and delivery, using dashboards to track follow-ups and close billing sooner.</p>
+      </article>
+      <article class="stat">
+        <div class="figure" data-value="13"></div>
+        <h3>Awards and recognitions</h3>
+        <p>Ranked #1 Financial Analyst across Business, Sales and Delivery in Q1 2025, with a 5/5 rating, Most Inspiring Performance, Stewardship and Building Trust badges, and spot awards for beating quarterly targets.</p>
+      </article>
+      <article class="stat">
+        <div class="figure" data-value="25%"></div>
+        <h3>Fewer errors in deal reviews</h3>
+        <p>Built 100+ deviation and variance sheets for new RFPs and third-party requests, cutting errors in initial deal reviews by a quarter.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <p class="section-intro reveal">Each one runs a live simulation of what it studies. Watch the backgrounds.</p>
+    <div class="projects">
+
+      <article class="project reveal">
+        <canvas data-viz="vol" aria-hidden="true"></canvas>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="chip live">Live app</span><span class="chip">Sep 2026</span><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">SciPy</span><span class="chip">Plotly</span>
+          </div>
+          <h3>Volatility Surface Explorer</h3>
+          <p class="lede">A browser-based options lab that turns live option chains into an implied-volatility surface, then prices, stresses and allocates on top of it.</p>
+          <ul>
+            <li>Derived implied-vol surfaces from live chains using Black-76, Brent’s root-finding, put-call parity and total-variance interpolation.</li>
+            <li>Implemented Black-Scholes-Merton pricing with five Greeks and a binomial tree for American options, validating convergence.</li>
+            <li>Built a correlated Monte Carlo engine (20 assets, 20,000 paths) for VaR and expected shortfall under several return distributions.</li>
+            <li>Added a Markowitz optimizer with Ledoit-Wolf shrinkage and CAPM returns, benchmarked out of sample.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://vol-surface-app-gp6vb8d2ohq9w5dawmddcy.streamlit.app/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              Open the live app</a>
+            <a class="btn" href="https://github.com/SridhanaP/vol-surface-app" target="_blank" rel="noopener">View code</a>
+          </div>
+        </div>
+        <span class="viz-label">Implied vol by moneyness and maturity</span>
+      </article>
+
+      <article class="project reveal">
+        <canvas data-viz="lob" aria-hidden="true"></canvas>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="chip status">In progress</span><span class="chip">Python</span><span class="chip">C++</span><span class="chip">SQL</span>
+          </div>
+          <h3>Limit Order Book Dynamics &amp; Optimal Execution</h3>
+          <p class="lede">A market microstructure research system that follows orders through the book, from the moment they’re placed to the price impact they leave behind.</p>
+          <p class="question">Can order book imbalance predict short-term price moves, and can that signal cut execution costs?</p>
+          <ul>
+            <li>Reconstructs the book from event-level data to measure bid-ask spreads and market depth through the day.</li>
+            <li>Engineers order book imbalance and order flow imbalance features to forecast short-term mid-price moves.</li>
+            <li>Models price impact and adverse selection to quantify the cost of trading against informed flow.</li>
+            <li>Benchmarks VWAP and TWAP against an Almgren-Chriss optimal schedule that balances impact against timing risk.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://github.com/SridhanaP" target="_blank" rel="noopener">Follow on GitHub</a>
+          </div>
+        </div>
+        <span class="viz-label">Simulated depth, mid price and VWAP</span>
+      </article>
+
+      <article class="project reveal">
+        <canvas data-viz="cost" aria-hidden="true"></canvas>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="chip">Jan – Jul 2026</span><span class="chip">Wipro</span><span class="chip">Python</span><span class="chip">Statistics</span>
+          </div>
+          <h3>Pricing Dynamics &amp; Cost Model Automation</h3>
+          <p class="lede">An automated cost model that replaced hours of spreadsheet work in deal pricing with one consistent, auditable calculation.</p>
+          <ul>
+            <li>Built a Python cost model combining labour, location loadings, bench, overheads, FTE and delivery mix.</li>
+            <li>Cut pricing time by about 40% across four to five deal categories.</li>
+            <li>Ran stakeholder surveys and statistical analysis on pricing workflows to measure consistency and find automation opportunities.</li>
+          </ul>
+        </div>
+        <span class="viz-label">Simulated cost build-up by deal category</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <h2 class="reveal">Topics that interest me</h2>
+    <p class="section-intro reveal">The ideas I keep coming back to, in class and out of it.</p>
+    <div class="topics">
+      <div class="topic reveal">
+        <svg viewBox="0 0 200 84" fill="none" aria-hidden="true">
+          <g stroke="#2E4468" stroke-width="1.2">
+            <path class="draw" style="--len:400" d="M20 42 L70 22 L120 8 M70 22 L120 36 M20 42 L70 62 L120 36 M70 62 L120 76 M120 8 L170 2 M120 8 L170 22 M120 36 L170 22 M120 36 L170 50 M120 76 L170 50 M120 76 L170 82"/>
+          </g>
+          <g fill="#FFB000"><circle cx="20" cy="42" r="4"/></g>
+          <g fill="#2BC4A0"><circle cx="70" cy="22" r="3.5"/><circle cx="120" cy="8" r="3.5"/><circle cx="120" cy="36" r="3.5"/><circle cx="170" cy="2" r="3"/><circle cx="170" cy="22" r="3"/><circle cx="170" cy="50" r="3"/></g>
+          <g fill="#F0566A"><circle cx="70" cy="62" r="3.5"/><circle cx="120" cy="76" r="3.5"/><circle cx="170" cy="82" r="3"/></g>
+        </svg>
+        <h3>Binomial pricing</h3>
+        <p>Pricing options one up-or-down step at a time, including early exercise.</p>
+      </div>
+      <div class="topic reveal">
+        <svg viewBox="0 0 200 84" fill="none" aria-hidden="true">
+          <path d="M0 42 H200" stroke="#1B2C47" stroke-dasharray="3 5"/>
+          <path class="draw" style="--len:420" stroke="#2BC4A0" stroke-width="1.6" stroke-linejoin="round" d="M0 42 L8 38 L14 44 L22 33 L30 37 L36 28 L44 34 L50 26 L58 31 L64 22 L72 30 L80 24 L86 36 L94 30 L100 40 L108 35 L116 45 L122 38 L130 47 L138 40 L144 50 L152 44 L160 54 L168 46 L176 58 L184 50 L192 62 L200 55"/>
+          <path class="draw" style="--len:420" stroke="#FFB000" stroke-width="1.6" stroke-linejoin="round" d="M0 42 L8 46 L16 41 L24 49 L32 44 L40 52 L46 47 L54 55 L62 50 L70 58 L78 52 L86 46 L94 50 L102 42 L110 46 L118 36 L126 40 L134 30 L142 34 L150 24 L158 29 L166 20 L174 25 L182 16 L190 21 L200 12"/>
+        </svg>
+        <h3>Stochastic calculus</h3>
+        <p>Brownian motion, Itô’s lemma and the continuous-time models behind derivatives.</p>
+      </div>
+      <div class="topic reveal">
+        <svg viewBox="0 0 200 84" fill="none" aria-hidden="true">
+          <path d="M10 72 H190" stroke="#1B2C47"/>
+          <path d="M150 6 V78" stroke="#F0566A" stroke-dasharray="4 4" stroke-width="1.2"/>
+          <path class="draw" style="--len:260" stroke="#FFB000" stroke-width="2" stroke-linejoin="round" d="M10 72 H80 L150 20 V72 H190"/>
+          <text x="154" y="14" fill="#F0566A" font-family="IBM Plex Mono, monospace" font-size="10">barrier</text>
+        </svg>
+        <h3>Exotic options</h3>
+        <p>Barriers, Asians and other path-dependent payoffs that break closed-form pricing.</p>
+      </div>
+      <div class="topic reveal">
+        <svg viewBox="0 0 200 84" fill="none" aria-hidden="true">
+          <g stroke="#1B2C47"><path d="M10 10 H190 M10 31 H190 M10 52 H190 M10 73 H190 M10 10 V73 M70 10 V73 M130 10 V73 M190 10 V73"/></g>
+          <g fill="#2E4468"><rect x="16" y="16" width="40" height="8" rx="2"/><rect x="16" y="37" width="30" height="8" rx="2"/><rect x="16" y="58" width="44" height="8" rx="2"/></g>
+          <path class="draw" style="--len:200" stroke="#2BC4A0" stroke-width="2" stroke-linejoin="round" d="M76 66 L100 56 L124 60 L148 40 L172 30 L186 16"/>
+        </svg>
+        <h3>Financial modelling</h3>
+        <p>Turning assumptions into structured, auditable forecasts and valuations.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3 class="sub">Curious about my current reads?</h3>
+        <p class="note">Here’s what’s on my desk right now.</p>
+        <div class="books">
+          <div class="book" style="--spine:var(--amber)"><div><h4>Options, Futures, and Other Derivatives</h4><p>John C. Hull</p></div></div>
+          <div class="book" style="--spine:var(--teal)"><div><h4>Stochastic Calculus for Finance I &amp; II</h4><p>Steven E. Shreve</p></div></div>
+          <div class="book" style="--spine:var(--coral)"><div><h4>Active Portfolio Management</h4><p>Richard Grinold &amp; Ronald Kahn</p></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="sub">Beyond the numbers</h3>
+        <p class="note">Leadership and the causes I’ve given my time to.</p>
+        <div class="lead-list">
+          <div class="lead-item"><h4>President, Arts Club</h4><p>Led the college Arts Club in my final year, running events and the team behind them.</p></div>
+          <div class="lead-item"><h4>Entrepreneurship Cell</h4><p>Volunteered on initiatives supporting student founders and new ideas on campus.</p></div>
+          <div class="lead-item"><h4>Red Ribbon Club</h4><p>Volunteered in awareness programs on health and HIV/AIDS prevention.</p></div>
+          <div class="lead-item"><h4>Regional finalist, IMA India Student Case Competition</h4><p>ACE the Case Study, Institute of Management Accountants.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills</h2>
+    <p class="section-intro reveal">Finance judgment from the deal desk, quantitative tools from the classroom.</p>
+    <div class="skills reveal">
+      <div class="skill-group"><h3>Finance</h3><ul><li>Financial modeling</li><li>Pricing strategy</li><li>Derivatives pricing and risk analytics</li><li>Credit risk assessment</li><li>Financial reporting and SOX</li></ul></div>
+      <div class="skill-group"><h3>Quantitative</h3><ul><li>Stochastic calculus</li><li>Probability and statistical inference</li><li>Financial econometrics</li><li>Time-series analysis</li><li>Portfolio optimization</li></ul></div>
+      <div class="skill-group"><h3>Programming</h3><ul><li>Python (pandas, NumPy, SciPy, scikit-learn)</li><li>SQL</li><li>MATLAB</li><li>R and C++</li><li>Git and GitHub Actions</li></ul></div>
+      <div class="skill-group"><h3>Tools</h3><ul><li>SAP HANA</li><li>Tableau and Power BI</li><li>Alteryx</li><li>Excel (macros, dashboards)</li><li>Bloomberg Terminal</li></ul></div>
+    </div>
+    <div class="certs reveal">
+      <div class="cert"><span>Bloomberg Terminal<small>Bloomberg L.P.</small></span><span>Nov 2026</span></div>
+      <div class="cert"><span>Pricing Options with Mathematical Models<small>Caltech</small></span><span>Nov 2026</span></div>
+      <div class="cert"><span>Financial Markets with Honors<small>Yale University</small></span><span>Sep 2024</span></div>
+      <div class="cert"><span>Foundations of Software Engineering and Data Management<small>Northeastern University</small></span><span>Aug 2026</span></div>
+      <div class="cert"><span>Foundations of Responsible AI<small>Northeastern University</small></span><span>Aug 2026</span></div>
+      <div class="cert"><span>Programming using Python<small>University of Michigan</small></span><span>Aug 2021</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <h2>Let’s talk markets.</h2>
+    <p>I’m looking for quant research, risk, trading and pricing roles. If you’re hiring, building something interesting, or just want to argue about volatility smiles, I’d love to hear from you.</p>
+    <a class="mail" href="mailto:panneerselvam.sr@northeastern.edu">panneerselvam.sr@northeastern.edu</a>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/sridhana28/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="https://github.com/SridhanaP" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sridhana Panneer Selvam</span>
+    <span>Boston, MA</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { bg:'#0C1829', line:'#1B2C47', amber:'#FFB000', teal:'#2BC4A0', coral:'#F0566A', muted:'#8C9DB5', dim:'#5B6E8A' };
+  const mono = "11px 'IBM Plex Mono', ui-monospace, monospace";
+
+  /* nav state */
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.nav a.link')];
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  const secObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin:'-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => secObs.observe(s));
+
+  /* reveal on scroll */
+  const revObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+  }), { threshold:.12 });
+  document.querySelectorAll('.reveal, .topic').forEach(el => revObs.observe(el));
+
+  /* slot-machine figures */
+  document.querySelectorAll('.figure').forEach(fig => {
+    const val = fig.dataset.value;
+    [...val].forEach(ch => {
+      if (/\d/.test(ch)) {
+        const reel = document.createElement('span'); reel.className = 'reel';
+        const strip = document.createElement('span'); strip.className = 'strip';
+        for (let i = 0; i < 60; i++) { const s = document.createElement('span'); s.textContent = i % 10; strip.appendChild(s); }
+        reel.appendChild(strip); reel.dataset.digit = ch; fig.appendChild(reel);
+      } else {
+        const s = document.createElement('span'); s.className = 'sym'; s.textContent = ch; fig.appendChild(s);
+      }
+    });
+    if (fig.dataset.unit) { const u = document.createElement('span'); u.className = 'unit'; u.textContent = fig.dataset.unit; fig.appendChild(u); }
+    fig.setAttribute('aria-label', val + (fig.dataset.unit ? ' ' + fig.dataset.unit : ''));
+  });
+
+  const spin = stat => {
+    const reels = [...stat.querySelectorAll('.reel')];
+    if (reduce) {
+      reels.forEach(r => r.querySelector('.strip').style.transform = `translateY(-${50 + +r.dataset.digit}em)`);
+      stat.classList.add('revealed'); return;
+    }
+    let longest = 0;
+    reels.forEach((r, i) => {
+      const strip = r.querySelector('.strip');
+      const dur = 1.8 + i * 0.45 + Math.random() * 0.2;
+      longest = Math.max(longest, dur);
+      strip.style.transition = `transform ${dur}s cubic-bezier(.12,.78,.2,1)`;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        strip.style.transform = `translateY(-${50 + +r.dataset.digit}em)`;
+      }));
+    });
+    setTimeout(() => stat.classList.add('revealed'), longest * 1000 - 150);
+  };
+  const statObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { spin(e.target); statObs.unobserve(e.target); }
+  }), { threshold:.45 });
+  document.querySelectorAll('.stat').forEach(s => statObs.observe(s));
+
+  /* canvas helper: DPR-aware, pauses offscreen */
+  function animate(canvas, draw, init) {
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, visible = false, raf = 0, start = performance.now();
+    const state = init ? init() : {};
+    const resize = () => {
+      const r = canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      if (reduce) draw(ctx, w, h, 8, state);
+    };
+    const loop = now => { if (!visible) return; draw(ctx, w, h, (now - start) / 1000, state); raf = requestAnimationFrame(loop); };
+    new ResizeObserver(resize).observe(canvas); resize();
+    if (reduce) return;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting; cancelAnimationFrame(raf); if (visible) raf = requestAnimationFrame(loop);
+    }).observe(canvas);
+  }
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  const ramp = t => { // teal -> amber -> coral
+    const A = [43,196,160], B = [255,176,0], D = [240,86,106];
+    const c = t < .5 ? mix(A, B, t * 2) : mix(B, D, (t - .5) * 2); return `rgb(${c})`;
+  };
+
+  /* hero: GBM Monte Carlo fan */
+  animate(document.getElementById('hero-canvas'), (ctx, w, h, t, s) => {
+    const period = 7, steps = 160, n = 46, mu = .06, sig = .28;
+    const cycle = Math.floor(t / period), p = reduce ? 1 : Math.min((t % period) / (period * .78), 1);
+    if (s.cycle !== cycle) {
+      s.cycle = cycle; s.paths = [];
+      for (let k = 0; k < n; k++) {
+        const pts = [0]; let x = 0;
+        for (let i = 1; i <= steps; i++) { x += (mu - sig * sig / 2) / steps + sig * Math.sqrt(1 / steps) * gauss(); pts.push(x); }
+        s.paths.push(pts);
+      }
+    }
+    ctx.clearRect(0, 0, w, h);
+    const wideH = w > 900, x0 = wideH ? w * .34 : w * .02, x1 = w * .98, cy = h * .52, sc = h * (wideH ? .42 : .3);
+    const X = i => x0 + (x1 - x0) * i / steps, Y = v => cy - v * sc;
+    // band and mean
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) { const tt = i / steps; ctx.lineTo(X(i), Y((mu - sig*sig/2) * tt + 1.645 * sig * Math.sqrt(tt))); }
+    for (let i = steps; i >= 0; i--) { const tt = i / steps; ctx.lineTo(X(i), Y((mu - sig*sig/2) * tt - 1.645 * sig * Math.sqrt(tt))); }
+    ctx.fillStyle = 'rgba(255,176,0,.025)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,176,0,.35)'; ctx.setLineDash([3, 5]); ctx.stroke(); ctx.setLineDash([]);
+    const upto = Math.floor(steps * p);
+    s.paths.forEach(pts => {
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+      for (let i = 1; i <= upto; i++) ctx.lineTo(X(i), Y(pts[i]));
+      ctx.strokeStyle = pts[upto] >= 0 ? 'rgba(43,196,160,.32)' : 'rgba(240,86,106,.30)'; ctx.lineWidth = 1; ctx.stroke();
+      if (upto > 0 && p < 1) { ctx.fillStyle = pts[upto] >= 0 ? C.teal : C.coral; ctx.fillRect(X(upto) - 1, Y(pts[upto]) - 1, 2, 2); }
+    });
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) ctx.lineTo(X(i), Y((mu - sig*sig/2) * i / steps));
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+
+  /* volatility surface */
+  function drawVol(ctx, w, h, t) {
+    ctx.clearRect(0, 0, w, h);
+    const wide = w > 980 * .9 && h > 400;
+    const cx = wide ? w * .67 : w * .5, cy = wide ? h * .55 : h * .56, scale = wide ? Math.min(w * .2, h * .4) : Math.min(w * .3, h * .45);
+    const nk = 26, nt = 18, a = 0.75 + 0.5 * Math.sin(t * 0.18), e = 0.48;
+    const iv = (k, T) => .17 + .05 * Math.exp(-1.4 * T) - .11 * k / (1 + T) + .16 * k * k / Math.sqrt(T + .15)
+      + .012 * Math.sin(t * .9 + k * 7 + T * 2.5) + .006 * Math.sin(t * 1.7 - T * 6);
+    const P = (x, y, z) => {
+      const x1 = x * Math.cos(a) - z * Math.sin(a), z1 = x * Math.sin(a) + z * Math.cos(a);
+      const y1 = y * Math.cos(e) - z1 * Math.sin(e), z2 = y * Math.sin(e) + z1 * Math.cos(e);
+      const f = 3.2 / (3.2 + z2); return [cx + x1 * scale * f, cy - y1 * scale * f];
+    };
+    const g = [];
+    for (let i = 0; i < nk; i++) { g[i] = []; for (let j = 0; j < nt; j++) {
+      const k = -.45 + .9 * i / (nk - 1), T = .05 + 2 * j / (nt - 1), v = iv(k, T);
+      g[i][j] = { p: P(k / .45, (v - .16) * 3 - .3, (T - 1.05) / 1.05), c: Math.max(0, Math.min(1, (v - .13) / .2)) };
+    }}
+    // floor axes
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+    [[-1,-1,1,-1],[-1,-1,-1,1]].forEach(([ax,az,bx,bz]) => { const A = P(ax,-.55,az), B = P(bx,-.55,bz); ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke(); });
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < nk; i++) for (let j = 0; j < nt; j++) {
+      const q = g[i][j];
+      if (i < nk - 1) { const r = g[i+1][j]; ctx.strokeStyle = ramp((q.c + r.c) / 2); ctx.globalAlpha = .8; ctx.beginPath(); ctx.moveTo(...q.p); ctx.lineTo(...r.p); ctx.stroke(); }
+      if (j < nt - 1) { const r = g[i][j+1]; ctx.strokeStyle = ramp((q.c + r.c) / 2); ctx.globalAlpha = .45; ctx.beginPath(); ctx.moveTo(...q.p); ctx.lineTo(...r.p); ctx.stroke(); }
+    }
+    ctx.globalAlpha = 1; ctx.font = mono; ctx.fillStyle = C.dim;
+    const lk = P(0, -.55, -1.15), lt = P(-1.15, -.55, 0);
+    ctx.textAlign = 'center'; ctx.fillText('moneyness', lk[0], lk[1] + 18); ctx.fillText('maturity', lt[0] - 10, lt[1] + 16);
+  }
+
+  /* limit order book */
+  function initLob() {
+    const L = 28, mk = () => Array.from({ length: L }, (_, i) => 20 + i * 6 + Math.random() * 30);
+    return { L, bids: mk(), asks: mk(), mid: 100, hist: [], vwapN: 0, vwapD: 0, last: 0, trades: [] };
+  }
+  function lobTick(s) {
+      const imb = (s.bids.slice(0,5).reduce((a,b)=>a+b) - s.asks.slice(0,5).reduce((a,b)=>a+b)) / (s.bids.slice(0,5).reduce((a,b)=>a+b) + s.asks.slice(0,5).reduce((a,b)=>a+b));
+      s.mid += .004 * imb + .012 * gauss();
+      [s.bids, s.asks].forEach(side => side.forEach((v, i) => side[i] = Math.max(4, v + gauss() * (6 + i * .4) + (20 + i * 6 - v) * .05)));
+      const q = Math.random() * 30 + 5; s.vwapN += s.mid * q; s.vwapD += q;
+      s.hist.push({ m: s.mid, v: s.vwapN / s.vwapD }); if (s.hist.length > 180) s.hist.shift();
+      if (Math.random() < .5) s.trades.push({ i: s.hist.length - 1, buy: Math.random() < .5 + imb, q });
+      s.trades = s.trades.filter(tr => tr.i > 0).map(tr => (s.hist.length >= 180 ? { ...tr, i: tr.i - 1 } : tr));
+      }
+  function drawLob(ctx, w, h, t, s) {
+    if (!s.hist.length) for (let k = 0; k < 180; k++) lobTick(s);
+    if (t - s.last > .09) { s.last = t; lobTick(s); }
+    ctx.clearRect(0, 0, w, h);
+    const wide = w > 900, left = wide ? w * .52 : 20, right = w - 24, top = wide ? 40 : 24;
+    const priceH = (h - top) * .42, depthTop = top + priceH + 36, depthBot = h - 40;
+    // price trace
+    const ms = s.hist.map(p => p.m), lo = Math.min(...ms) - .05, hi = Math.max(...ms) + .05;
+    const X = i => left + (right - left) * i / 179, Y = v => top + priceH - (v - lo) / (hi - lo) * priceH;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(left, top, right - left, priceH);
+    ctx.beginPath(); s.hist.forEach((p, i) => ctx.lineTo(X(i), Y(p.v))); ctx.strokeStyle = C.amber; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); s.hist.forEach((p, i) => ctx.lineTo(X(i), Y(p.m))); ctx.strokeStyle = '#E8EEF5'; ctx.lineWidth = 1.4; ctx.stroke();
+    s.trades.forEach(tr => { const p = s.hist[tr.i]; if (!p) return; ctx.beginPath(); ctx.arc(X(tr.i), Y(p.m), Math.sqrt(tr.q) * .55, 0, 7); ctx.fillStyle = tr.buy ? 'rgba(43,196,160,.55)' : 'rgba(240,86,106,.55)'; ctx.fill(); });
+    ctx.font = mono; ctx.fillStyle = C.dim; ctx.textAlign = 'left';
+    ctx.fillText('mid', left + 8, top + 16); ctx.fillStyle = C.amber; ctx.fillText('VWAP', left + 40, top + 16);
+    // depth chart
+    const L = s.L, cx = (left + right) / 2, half = (right - left) / 2;
+    const cum = arr => arr.reduce((acc, v) => (acc.push((acc.at(-1) || 0) + v), acc), []);
+    const cb = cum(s.bids), ca = cum(s.asks), max = Math.max(cb.at(-1), ca.at(-1)) * 1.05;
+    const dy = v => depthBot - v / max * (depthBot - depthTop);
+    const side = (c, dir, fill, stroke) => {
+      ctx.beginPath(); ctx.moveTo(cx, depthBot);
+      c.forEach((v, i) => { const x0 = cx + dir * half * i / L, x1 = cx + dir * half * (i + 1) / L; ctx.lineTo(x0, dy(v)); ctx.lineTo(x1, dy(v)); });
+      ctx.lineTo(cx + dir * half, depthBot); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke();
+    };
+    side(cb, -1, 'rgba(43,196,160,.16)', C.teal); side(ca, 1, 'rgba(240,86,106,.14)', C.coral);
+    ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(left, depthBot); ctx.lineTo(right, depthBot); ctx.stroke();
+    ctx.fillStyle = C.dim; ctx.textAlign = 'left'; ctx.fillText('bids', left + 4, depthBot + 18);
+    ctx.textAlign = 'right'; ctx.fillText('asks', right - 4, depthBot + 18);
+    // imbalance gauge
+    const b5 = s.bids.slice(0,5).reduce((a,b)=>a+b), a5 = s.asks.slice(0,5).reduce((a,b)=>a+b), imb = (b5 - a5) / (b5 + a5);
+    ctx.textAlign = 'center'; ctx.fillStyle = C.muted; ctx.fillText(`OBI ${imb >= 0 ? '+' : ''}${imb.toFixed(2)}`, cx, depthTop - 14);
+    ctx.fillStyle = C.line; ctx.fillRect(cx - 60, depthTop - 6, 120, 3);
+    ctx.fillStyle = imb >= 0 ? C.teal : C.coral; ctx.fillRect(imb >= 0 ? cx : cx + imb * 60, depthTop - 6, Math.abs(imb) * 60, 3);
+  }
+
+  /* cost model build-up */
+  function drawCost(ctx, w, h, t) {
+    ctx.clearRect(0, 0, w, h);
+    const parts = [['labour', '#2BC4A0'], ['location', '#5FA8D3'], ['bench', '#6F8BFF'], ['overheads', '#8C9DB5'], ['margin', '#FFB000']];
+    const deals = [[38,10,6,12,14],[30,14,5,10,18],[44,8,7,13,11],[26,12,4,9,21],[35,11,6,11,16]];
+    const wide = w > 900, left = wide ? w * .55 : 30, right = w - 30, top = wide ? 60 : 30, bot = h - 56;
+    const n = deals.length, gap = (right - left) / n, bw = Math.min(gap * .5, 64);
+    const period = 6, cyc = (t % (period * n)) / period, active = Math.floor(cyc), prog = cyc - active;
+    const max = 90;
+    deals.forEach((d, k) => {
+      const x = left + gap * k + (gap - bw) / 2; let y = bot;
+      const isA = k === active;
+      let grow = k < active ? 1 : isA ? Math.min(prog * 1.6, 1) : (reduce ? 1 : 0.0);
+      if (active === 0 && k > 0 && !reduce) grow = 0; // restart cycle cleanly
+      if (reduce) grow = 1;
+      d.forEach((v, i) => {
+        const segP = Math.max(0, Math.min(1, grow * d.length - i)); if (!segP) return;
+        const hh = v / max * (bot - top) * segP; y -= hh;
+        ctx.fillStyle = parts[i][1]; ctx.globalAlpha = isA ? .95 : .5; ctx.fillRect(x, y, bw, hh - 1.5);
+      });
+      ctx.globalAlpha = 1;
+      if (grow >= 1) { ctx.font = mono; ctx.fillStyle = isA ? C.amber : C.dim; ctx.textAlign = 'center'; ctx.fillText(`${d[4]}%`, x + bw / 2, y - 8); }
+      ctx.font = mono; ctx.fillStyle = isA ? '#E8EEF5' : C.dim; ctx.textAlign = 'center'; ctx.fillText(`deal ${String.fromCharCode(65 + k)}`, x + bw / 2, bot + 20);
+    });
+    ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(left, bot); ctx.lineTo(right, bot); ctx.stroke();
+    ctx.textAlign = 'left'; let lx = left;
+    parts.forEach(([name, col]) => { ctx.fillStyle = col; ctx.fillRect(lx, bot + 36, 8, 8); ctx.fillStyle = C.dim; ctx.fillText(name, lx + 13, bot + 44); lx += ctx.measureText(name).width + 30; });
+  }
+
+  document.querySelectorAll('canvas[data-viz]').forEach(cv => {
+    const v = cv.dataset.viz;
+    if (v === 'vol') animate(cv, drawVol);
+    if (v === 'lob') animate(cv, drawLob, initLob);
+    if (v === 'cost') animate(cv, drawCost);
+  });
+})();
+</script>
+</body>
+</html>
